@@ -1,7 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { listarEquipos } from "../../services/equipoService";
-import { actualizarJugador, crearJugador, obtenerJugador } from "../../services/jugadorService";
+import { actualizarJugador, crearJugador, listarJugadores, obtenerJugador } from "../../services/jugadorService";
+
+/** Siguiente código libre: busca el JUG-NNNN más alto y le suma 1 (JUG-0039 -> JUG-0040). */
+function siguienteCodigo(jugadores) {
+  const max = jugadores
+    .map((j) => /^JUG-(\d{4})$/.exec(j.codigo))
+    .filter(Boolean)
+    .reduce((m, r) => Math.max(m, Number(r[1])), 0);
+  return `JUG-${String(max + 1).padStart(4, "0")}`;
+}
 import { erroresDeCampo, mensajeError } from "../../utils/errores";
 import { validarJugador } from "../../utils/validarJugador";
 
@@ -33,6 +42,10 @@ export default function JugadorFormulario() {
   // Carga el select de equipos (RF6) y, si es edición, el jugador
   useEffect(() => {
     const tareas = [listarEquipos().then(setEquipos)];
+    if (!esEdicion) {
+      // Al crear, el código viene propuesto en orden (se puede cambiar; el back igual valida que no se repita)
+      tareas.push(listarJugadores().then((js) => setForm((f) => (f.codigo ? f : { ...f, codigo: siguienteCodigo(js) }))));
+    }
     if (esEdicion) {
       tareas.push(
         obtenerJugador(id).then((j) =>
@@ -124,13 +137,13 @@ export default function JugadorFormulario() {
           <h3>Datos del jugador</h3>
           <div className="campos">
             {Campo({ nombre: "codigo", label: "Código", children: (
-              <input value={form.codigo} onChange={cambiar("codigo")} onBlur={tocar("codigo")} placeholder="JUG-0006" className={clase("codigo")} />
+              <input value={form.codigo} onChange={cambiar("codigo")} onBlur={tocar("codigo")} placeholder="JUG-0040" className={clase("codigo")} />
             ) })}
             {Campo({ nombre: "nombre", label: "Nombre completo", children: (
               <input value={form.nombre} onChange={cambiar("nombre")} onBlur={tocar("nombre")} placeholder="Pedro Toapanta" className={clase("nombre")} />
             ) })}
             {Campo({ nombre: "cedula", label: "Cédula", children: (
-              <input value={form.cedula} onChange={cambiar("cedula")} onBlur={tocar("cedula")} placeholder="1712345678" maxLength={10} inputMode="numeric" className={clase("cedula")} />
+              <input value={form.cedula} onChange={cambiar("cedula")} onBlur={tocar("cedula")} placeholder="1712345683" maxLength={10} inputMode="numeric" className={clase("cedula")} />
             ) })}
             {Campo({ nombre: "fechaNacimiento", label: "Fecha de nacimiento", children: (
               <input type="date" value={form.fechaNacimiento} onChange={cambiar("fechaNacimiento")} onBlur={tocar("fechaNacimiento")} className={clase("fechaNacimiento")} />
