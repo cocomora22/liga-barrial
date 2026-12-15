@@ -1,0 +1,6 @@
+back/target/
+front/node_modules/
+front/dist/
+.idea/
+.vscode/
+*.iml
