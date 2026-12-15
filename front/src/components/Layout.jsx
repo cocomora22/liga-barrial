@@ -26,6 +26,7 @@ export default function Layout() {
           <NavLink to="/jugadores/nuevo">Inscribir</NavLink>
         </nav>
         <div className="usuario">
+          <span className="avatar-usuario">{usuario?.username?.[0]}</span>
           <span>
             {usuario?.username} <span className={`rol ${usuario?.rol}`}>{usuario?.rol}</span>
           </span>

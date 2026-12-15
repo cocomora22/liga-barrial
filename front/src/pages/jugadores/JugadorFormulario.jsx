@@ -115,8 +115,11 @@ export default function JugadorFormulario() {
 
       <form className="card formulario" onSubmit={guardar} noValidate>
         {cargando ? (
-          <p className="muted">Cargando…</p>
+          <p className="muted form-seccion">Cargando…</p>
         ) : (
+          <>
+          <div className="form-seccion">
+          <h3>Datos del jugador</h3>
           <div className="campos">
             {Campo({ nombre: "codigo", label: "Código", children: (
               <input value={form.codigo} onChange={cambiar("codigo")} onBlur={tocar("codigo")} placeholder="JUG-0006" className={clase("codigo")} />
@@ -130,6 +133,11 @@ export default function JugadorFormulario() {
             {Campo({ nombre: "fechaNacimiento", label: "Fecha de nacimiento", children: (
               <input type="date" value={form.fechaNacimiento} onChange={cambiar("fechaNacimiento")} onBlur={tocar("fechaNacimiento")} className={clase("fechaNacimiento")} />
             ) })}
+          </div>
+          </div>
+          <div className="form-seccion">
+          <h3>Inscripción en el equipo</h3>
+          <div className="campos">
             {Campo({ nombre: "numeroCamiseta", label: "Número de camiseta", children: (
               <input type="number" min={1} max={99} step={1} value={form.numeroCamiseta} onChange={cambiar("numeroCamiseta")} onBlur={tocar("numeroCamiseta")} placeholder="10" className={clase("numeroCamiseta")} />
             ) })}
@@ -150,6 +158,8 @@ export default function JugadorFormulario() {
               </select>
             ) })}
           </div>
+          </div>
+          </>
         )}
 
         {errorBack && <div className="alerta">{errorBack}</div>}

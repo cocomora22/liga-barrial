@@ -39,6 +39,11 @@ export default function JugadorLista() {
     return jugadores.filter((j) => `${j.codigo} ${j.nombre} ${j.cedula} ${j.equipoNombre}`.toLowerCase().includes(q));
   }, [jugadores, busqueda]);
 
+  // Datos para las tarjetas de resumen (se calculan del listado, sin otra petición)
+  const habilitados = jugadores.filter((j) => j.estado === "HABILITADO").length;
+  const equiposConJugadores = new Set(jugadores.map((j) => j.equipoId)).size;
+  const iniciales = (nombre) => nombre.split(" ").slice(0, 2).map((p) => p[0]).join("").toUpperCase();
+
   const eliminar = async (j) => {
     if (!window.confirm(`¿Eliminar al jugador ${j.nombre} (${j.codigo})? Esta acción no se puede deshacer.`)) return;
     try {
@@ -64,11 +69,19 @@ export default function JugadorLista() {
       {aviso && <div className="alerta ok" onClick={() => setAviso("")}>{aviso}</div>}
       {error && <div className="alerta">{error}</div>}
 
-      <div className="card">
+      <div className="resumen">
+        <div className="stat"><span>Jugadores inscritos</span><b>{jugadores.length}</b></div>
+        <div className="stat lima"><span>Habilitados</span><b>{habilitados}</b></div>
+        <div className="stat rojo"><span>Sancionados</span><b>{jugadores.length - habilitados}</b></div>
+        <div className="stat ambar"><span>Equipos con jugadores</span><b>{equiposConJugadores}</b></div>
+      </div>
+
+      <div className="card tabla">
         <div className="barra">
           <input className="buscar" placeholder="Buscar por código, nombre, cédula o equipo…" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} />
           <span className="muted pequeno">{visibles.length} de {jugadores.length}</span>
         </div>
+        <div className="tabla-scroll">
         <table>
           <thead>
             <tr>
@@ -91,12 +104,17 @@ export default function JugadorLista() {
               visibles.map((j) => (
                 <tr key={j.id}>
                   <td className="mono">{j.codigo}</td>
-                  <td><strong>{j.nombre}</strong></td>
+                  <td>
+                    <div className="jugador-celda">
+                      <span className="avatar">{iniciales(j.nombre)}</span>
+                      <strong>{j.nombre}</strong>
+                    </div>
+                  </td>
                   <td className="mono">{j.cedula}</td>
                   <td>{j.fechaNacimiento}</td>
                   <td className="num"><span className="camiseta">{j.numeroCamiseta}</span></td>
                   <td><span className={`estado ${j.estado}`}>{j.estado}</span></td>
-                  <td>{j.equipoNombre}</td>
+                  <td><span className="equipo-chip">{j.equipoNombre}</span></td>
                   <td className="acciones">
                     <Link className="btn ghost" to={`/jugadores/${j.id}/editar`}>Editar</Link>
                     {admin && (
@@ -108,8 +126,9 @@ export default function JugadorLista() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
-      {!admin && <p className="muted pequeno">Solo el ADMINISTRADOR puede eliminar (el back responde 403 a otros roles).</p>}
+      {!admin && <p className="muted pequeno nota-rol">Solo el ADMINISTRADOR puede eliminar (el back responde 403 a otros roles).</p>}
     </section>
   );
 }

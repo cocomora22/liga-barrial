@@ -31,10 +31,32 @@ export default function Login() {
 
   return (
     <div className="login">
-      <form className="card login-card" onSubmit={entrar} noValidate>
-        <span className="logo grande">⚽</span>
-        <h1>Liga Deportiva Barrial</h1>
-        <p className="muted">Inicia sesión para gestionar la inscripción de jugadores.</p>
+      <aside className="login-hero">
+        <div className="cancha" />
+        <div className="marca">
+          <span className="logo">⚽</span>
+          <div>
+            <strong>Liga Deportiva Barrial</strong>
+            <small>Temporada 2026</small>
+          </div>
+        </div>
+        <div className="hero-texto">
+          <h2>Inscribe a tus jugadores <em>sin pasarte del cupo.</em></h2>
+          <p>Cada equipo tiene un máximo de jugadores. El sistema lo controla por ti en cada inscripción.</p>
+        </div>
+        <div className="hero-pie">
+          <span><b>REST</b>/api/v1/jugadores</span>
+          <span><b>SOAP</b>consultarJugadorPorCodigo</span>
+        </div>
+      </aside>
+
+      <div className="login-lado">
+      <form className="login-card" onSubmit={entrar} noValidate>
+        <div>
+          <span className="etiqueta">POST /api/v1/auth/login</span>
+          <h1>Iniciar sesión</h1>
+          <p className="muted">Ingresa con tu usuario de la liga.</p>
+        </div>
 
         {params.get("expirada") && !error && <div className="alerta suave">No hay una sesión activa o expiró.</div>}
         {error && <div className="alerta">{error}</div>}
@@ -50,8 +72,17 @@ export default function Login() {
         <button className="btn primario" disabled={entrando || !username || !password}>
           {entrando ? "Entrando…" : "Entrar"}
         </button>
-        <p className="muted pequeno">admin / Admin2026 · dirigente / Dirigente2026</p>
+        <p className="muted pequeno" style={{ margin: "6px 0 0" }}>Usuarios de prueba (clic para llenar):</p>
+        <div className="credenciales">
+          <button type="button" onClick={() => { setUsername("admin"); setPassword("Admin2026"); }}>
+            <b>admin</b>ADMINISTRADOR
+          </button>
+          <button type="button" onClick={() => { setUsername("dirigente"); setPassword("Dirigente2026"); }}>
+            <b>dirigente</b>DIRIGENTE
+          </button>
+        </div>
       </form>
+      </div>
     </div>
   );
 }
