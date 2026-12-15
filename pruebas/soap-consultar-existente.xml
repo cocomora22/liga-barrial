@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:soap="http://soap.ligabarrial.uio.edu/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <soap:consultarJugadorPorCodigo>
+         <codigo>JUG-0001</codigo>
+      </soap:consultarJugadorPorCodigo>
+   </soapenv:Body>
+</soapenv:Envelope>

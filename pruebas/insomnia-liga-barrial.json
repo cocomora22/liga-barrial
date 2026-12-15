@@ -1,0 +1,377 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "insomnia.desktop.app:v8",
+  "resources": [
+    {
+      "_id": "wrk_liga",
+      "_type": "workspace",
+      "name": "Liga Barrial - Jugadores (Tema 9)",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_liga",
+      "name": "Base",
+      "data": {
+        "base": "http://localhost:8080"
+      }
+    },
+    {
+      "_id": "jar_liga",
+      "_type": "cookie_jar",
+      "parentId": "wrk_liga",
+      "name": "Cookies",
+      "cookies": []
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_liga",
+      "name": "1. Auth (HttpSession)"
+    },
+    {
+      "_id": "fld_rest",
+      "_type": "request_group",
+      "parentId": "wrk_liga",
+      "name": "2. Jugadores REST"
+    },
+    {
+      "_id": "fld_err",
+      "_type": "request_group",
+      "parentId": "wrk_liga",
+      "name": "3. Casos inválidos"
+    },
+    {
+      "_id": "fld_soap",
+      "_type": "request_group",
+      "parentId": "wrk_liga",
+      "name": "4. SOAP"
+    },
+    {
+      "_id": "req_01",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login ADMINISTRADOR (200)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin2026\"\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_02",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login DIRIGENTE (200)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"dirigente\",\n  \"password\": \"Dirigente2026\"\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_03",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Login incorrecto (401)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"mala\"\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_04",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Quién soy (200 / 401)",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/auth/me",
+      "headers": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_05",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Logout (204)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/auth/logout",
+      "headers": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_10",
+      "_type": "request",
+      "parentId": "fld_rest",
+      "name": "Listar equipos (select)",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/equipos",
+      "headers": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_11",
+      "_type": "request",
+      "parentId": "fld_rest",
+      "name": "Listar jugadores (200)",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/jugadores",
+      "headers": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_12",
+      "_type": "request",
+      "parentId": "fld_rest",
+      "name": "Buscar jugador 1 (200)",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/jugadores/1",
+      "headers": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_13",
+      "_type": "request",
+      "parentId": "fld_rest",
+      "name": "Crear jugador (201 + Location)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/jugadores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"JUG-0006\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1767890123\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 2\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_14",
+      "_type": "request",
+      "parentId": "fld_rest",
+      "name": "Editar jugador 6 (200)",
+      "method": "PUT",
+      "url": "{{ _.base }}/api/v1/jugadores/6",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"JUG-0006\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1767890123\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"SANCIONADO\",\n  \"equipoId\": 2\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_15",
+      "_type": "request",
+      "parentId": "fld_rest",
+      "name": "Eliminar jugador 6 (204 admin / 403 dirigente)",
+      "method": "DELETE",
+      "url": "{{ _.base }}/api/v1/jugadores/6",
+      "headers": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_20",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "400 - campos inválidos",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/jugadores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"J1\",\n  \"nombre\": \"\",\n  \"cedula\": \"123\",\n  \"fechaNacimiento\": \"2030-01-01\",\n  \"numeroCamiseta\": 120,\n  \"estado\": \"X\",\n  \"equipoId\": 2\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_21",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "409 - equipo lleno (Los Pumas 5/5)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/jugadores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"JUG-0010\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1700000010\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 1\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_22",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "409 - cédula repetida",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/jugadores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"JUG-0011\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1712345678\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 2\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_23",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "404 - jugador inexistente",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/jugadores/999",
+      "headers": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_24",
+      "_type": "request",
+      "parentId": "fld_err",
+      "name": "400 - equipo inexistente",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/jugadores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"JUG-0012\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1700000012\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 99\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_30",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "WSDL",
+      "method": "GET",
+      "url": "{{ _.base }}/ws/jugadores?wsdl",
+      "headers": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_31",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "consultarJugadorPorCodigo JUG-0001 (datos reales)",
+      "method": "POST",
+      "url": "{{ _.base }}/ws/jugadores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        }
+      ],
+      "body": {
+        "mimeType": "application/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:soap=\"http://soap.ligabarrial.uio.edu/\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <soap:consultarJugadorPorCodigo>\n         <codigo>JUG-0001</codigo>\n      </soap:consultarJugadorPorCodigo>\n   </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "Admin2026"
+      }
+    },
+    {
+      "_id": "req_32",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "consultarJugadorPorCodigo JUG-9999 (SOAP Fault)",
+      "method": "POST",
+      "url": "{{ _.base }}/ws/jugadores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        }
+      ],
+      "body": {
+        "mimeType": "application/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:soap=\"http://soap.ligabarrial.uio.edu/\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <soap:consultarJugadorPorCodigo>\n         <codigo>JUG-9999</codigo>\n      </soap:consultarJugadorPorCodigo>\n   </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "Admin2026"
+      }
+    },
+    {
+      "_id": "req_33",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "SOAP sin credenciales (401)",
+      "method": "POST",
+      "url": "{{ _.base }}/ws/jugadores",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        }
+      ],
+      "body": {
+        "mimeType": "application/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:soap=\"http://soap.ligabarrial.uio.edu/\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <soap:consultarJugadorPorCodigo>\n         <codigo>JUG-0001</codigo>\n      </soap:consultarJugadorPorCodigo>\n   </soapenv:Body>\n</soapenv:Envelope>\n"
+      },
+      "authentication": {}
+    }
+  ]
+}
