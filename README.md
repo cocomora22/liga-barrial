@@ -13,7 +13,7 @@ Examen final · Lenguajes de Programación II · ITQ
 ```
 liga-barrial/
 ├── base.sql                 tabla usuarios (proyecto base: login)
-├── bd.sql                   tablas del tema: equipo y jugador + semilla (5 y 5)
+├── bd.sql                   tablas del tema: equipo y jugador + semilla (5 equipos y 20 jugadores)
 ├── back/  edu.uio.ligabarrial
 │   ├── comun/               ApiError, GlobalExceptionHandler, excepciones
 │   ├── auth/                login con HttpSession, AuthInterceptor (401/403), BCrypt
