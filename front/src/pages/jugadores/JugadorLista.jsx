@@ -114,7 +114,7 @@ export default function JugadorLista() {
                   <td>{j.fechaNacimiento}</td>
                   <td className="num"><span className="camiseta">{j.numeroCamiseta}</span></td>
                   <td><span className={`estado ${j.estado}`}>{j.estado}</span></td>
-                  <td><span className="equipo-chip">{j.equipoNombre}</span></td>
+                  <td><Link className="equipo-chip" to={`/equipos/${j.equipoId}`}>{j.equipoNombre}</Link></td>
                   <td className="acciones">
                     <Link className="btn ghost" to={`/jugadores/${j.id}/editar`}>Editar</Link>
                     {admin && (

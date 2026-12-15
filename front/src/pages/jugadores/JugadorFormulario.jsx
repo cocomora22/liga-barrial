@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { listarEquipos } from "../../services/equipoService";
 import { actualizarJugador, crearJugador, obtenerJugador } from "../../services/jugadorService";
 import { erroresDeCampo, mensajeError } from "../../utils/errores";
@@ -20,7 +20,9 @@ export default function JugadorFormulario() {
   const esEdicion = Boolean(id);
   const navigate = useNavigate();
 
-  const [form, setForm] = useState(VACIO);
+  // Desde el detalle de un equipo se llega con ?equipo=ID: el select ya viene elegido
+  const [params] = useSearchParams();
+  const [form, setForm] = useState({ ...VACIO, equipoId: params.get("equipo") ?? "" });
   const [tocados, setTocados] = useState({});
   const [equipos, setEquipos] = useState([]);
   const [cargando, setCargando] = useState(true);

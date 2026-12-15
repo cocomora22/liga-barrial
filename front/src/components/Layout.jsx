@@ -22,6 +22,7 @@ export default function Layout() {
           </div>
         </div>
         <nav>
+          <NavLink to="/equipos">Equipos</NavLink>
           <NavLink to="/jugadores" end>Jugadores</NavLink>
           <NavLink to="/jugadores/nuevo">Inscribir</NavLink>
         </nav>
