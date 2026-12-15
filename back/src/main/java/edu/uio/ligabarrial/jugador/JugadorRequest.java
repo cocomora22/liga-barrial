@@ -1,5 +1,6 @@
 package edu.uio.ligabarrial.jugador;
 
+import edu.uio.ligabarrial.comun.CedulaEcuatoriana;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -27,6 +28,7 @@ public record JugadorRequest(
 
         @NotBlank(message = "La cédula es obligatoria")
         @Pattern(regexp = "^\\d{10}$", message = "La cédula debe tener exactamente 10 dígitos")
+        @CedulaEcuatoriana
         String cedula,
 
         @NotNull(message = "La fecha de nacimiento es obligatoria")

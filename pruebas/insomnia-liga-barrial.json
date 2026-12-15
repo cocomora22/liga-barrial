@@ -176,7 +176,7 @@
       ],
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"codigo\": \"JUG-0006\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1767890123\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 2\n}"
+        "text": "{\n  \"codigo\": \"JUG-0040\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1712345675\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 13,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 2\n}"
       },
       "authentication": {}
     },
@@ -195,7 +195,7 @@
       ],
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"codigo\": \"JUG-0006\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1767890123\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"SANCIONADO\",\n  \"equipoId\": 2\n}"
+        "text": "{\n  \"codigo\": \"JUG-0006\",\n  \"nombre\": \"Javier Toapanta\",\n  \"cedula\": \"1767890120\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 10,\n  \"estado\": \"SANCIONADO\",\n  \"equipoId\": 2\n}"
       },
       "authentication": {}
     },
@@ -244,7 +244,7 @@
       ],
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"codigo\": \"JUG-0010\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1700000010\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 1\n}"
+        "text": "{\n  \"codigo\": \"JUG-0041\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1712345683\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 1\n}"
       },
       "authentication": {}
     },
@@ -263,7 +263,7 @@
       ],
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"codigo\": \"JUG-0011\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1712345678\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 2\n}"
+        "text": "{\n  \"codigo\": \"JUG-0042\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1712345675\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 14,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 2\n}"
       },
       "authentication": {}
     },
@@ -293,7 +293,7 @@
       ],
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"codigo\": \"JUG-0012\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1700000012\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 99\n}"
+        "text": "{\n  \"codigo\": \"JUG-0043\",\n  \"nombre\": \"Pedro Toapanta\",\n  \"cedula\": \"1712345691\",\n  \"fechaNacimiento\": \"2001-05-05\",\n  \"numeroCamiseta\": 11,\n  \"estado\": \"HABILITADO\",\n  \"equipoId\": 99\n}"
       },
       "authentication": {}
     },
