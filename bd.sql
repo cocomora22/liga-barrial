@@ -44,7 +44,7 @@ CREATE TABLE jugador (
 CREATE INDEX ix_jugador_equipo ON jugador (equipo_id);
 
 -- ---------------------------------------------------------------------
--- Semilla: 5 equipos y 20 jugadores repartidos entre los 5 equipos.
+-- Semilla: 5 equipos y 39 jugadores; cada equipo tiene entre 5 y su máximo (5..25).
 -- "Los Pumas" (max 5) queda LLENO con los 5 jugadores: sirve para
 -- provocar el 409 de la regla de negocio en la defensa.
 -- ---------------------------------------------------------------------
@@ -79,4 +79,28 @@ INSERT INTO jugador (codigo, nombre, cedula, fecha_nacimiento, numero_camiseta, 
 -- Unión Chillogallo (3 de 25)
 ('JUG-0018', 'Alexis Changoluisa', '1712340008', '2001-04-04', 10, 'HABILITADO', 5),
 ('JUG-0019', 'Wilson Quinga',   '1712340009', '1997-06-16', 2,  'SANCIONADO', 5),
-('JUG-0020', 'Héctor Paucar',   '1712340010', '2000-12-24', 20, 'HABILITADO', 5);
+('JUG-0020', 'Héctor Paucar',   '1712340010', '2000-12-24', 20, 'HABILITADO', 5),
+-- Completan el mínimo de 5 jugadores por equipo
+-- Deportivo Chimbacalle (7 de 11)
+('JUG-0021', 'Óscar Guamán',    '1712340011', '1998-02-09',  5, 'HABILITADO', 2),
+('JUG-0022', 'Iván Tituaña',    '1712340012', '2002-08-17',  7, 'HABILITADO', 2),
+-- Atlético La Magdalena (8 de 15)
+('JUG-0023', 'Gabriel Ortiz',   '1712340013', '1996-05-29',  1, 'HABILITADO', 3),
+('JUG-0024', 'Adrián Llumiquinga', '1712340014', '2003-03-03', 4, 'HABILITADO', 3),
+('JUG-0025', 'Sebastián Cueva', '1712340015', '1999-10-21', 10, 'HABILITADO', 3),
+('JUG-0026', 'Nicolás Haro',    '1712340016', '2001-01-12', 15, 'SANCIONADO', 3),
+-- Juventud Solanda (9 de 20)
+('JUG-0027', 'Joel Collaguazo', '1712340017', '2004-04-26',  1, 'HABILITADO', 4),
+('JUG-0028', 'Miguel Aldaz',    '1712340018', '1995-07-13',  5, 'HABILITADO', 4),
+('JUG-0029', 'David Sangucho',  '1712340019', '2000-09-01',  9, 'HABILITADO', 4),
+('JUG-0030', 'Raúl Chiluisa',   '1712340020', '1997-11-30', 10, 'SANCIONADO', 4),
+('JUG-0031', 'Erick Cabrera',   '1712340021', '2003-06-06', 11, 'HABILITADO', 4),
+('JUG-0032', 'Luis Ushiña',     '1712340022', '1998-12-15', 21, 'HABILITADO', 4),
+-- Unión Chillogallo (10 de 25)
+('JUG-0033', 'Franklin Topón',  '1712340023', '1994-02-22',  1, 'HABILITADO', 5),
+('JUG-0034', 'Jonathan Iza',    '1712340024', '2001-09-10',  5, 'HABILITADO', 5),
+('JUG-0035', 'Mauricio Tasiguano', '1712340025', '1996-03-18', 6, 'HABILITADO', 5),
+('JUG-0036', 'Patricio Vaca',   '1712340026', '2002-05-05',  8, 'HABILITADO', 5),
+('JUG-0037', 'Edison Lincango', '1712340027', '1999-08-08',  9, 'SANCIONADO', 5),
+('JUG-0038', 'Henry Farinango', '1712340028', '2000-10-27', 11, 'HABILITADO', 5),
+('JUG-0039', 'Steven Masapanta', '1712340029', '2004-01-31', 17, 'HABILITADO', 5);
