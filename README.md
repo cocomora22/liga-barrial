@@ -23,7 +23,7 @@ liga-barrial/
 │       ├── JugadorController                  REST /api/v1/jugadores (delgado)
 │       ├── JugadorService(+Impl)              regla de negocio (409)
 │       ├── JugadorRepository, EquipoRepository
-│       ├── EquipoController                   GET /api/v1/equipos (select)
+│       ├── EquipoController                   GET/POST /api/v1/equipos (select y crear equipo)
 │       └── soap/                              consultarJugadorPorCodigo (JAX-WS)
 ├── front/src/pages/jugadores/                 listado + formulario reactivo
 ├── pruebas/                 colección Insomnia + sobres SOAP
@@ -70,6 +70,8 @@ liga-barrial/
 | PUT | `/api/v1/jugadores/{id}` | 200 · 400 · 404 · 409 |
 | DELETE | `/api/v1/jugadores/{id}` | **204** · 404 · **403** (no admin) |
 | GET | `/api/v1/equipos` | 200 (para el select, con `inscritos`) |
+| GET | `/api/v1/equipos/{id}` | 200 · 404 |
+| POST | `/api/v1/equipos` | 201 + Location · 400 (nombre vacío, máximo fuera de 5..25) · 409 (nombre repetido) |
 
 Todas responden **401** sin sesión. Los errores usan `ApiError`:
 `{"status":409,"mensaje":"...","errores":{"campo":"mensaje"},"fecha":"..."}`.

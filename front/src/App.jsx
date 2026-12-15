@@ -7,6 +7,7 @@ import JugadorLista from "./pages/jugadores/JugadorLista";
 import JugadorFormulario from "./pages/jugadores/JugadorFormulario";
 import EquipoLista from "./pages/equipos/EquipoLista";
 import EquipoDetalle from "./pages/equipos/EquipoDetalle";
+import EquipoFormulario from "./pages/equipos/EquipoFormulario";
 import { usuarioDeLaSesion } from "./services/authService";
 
 /**
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/jugadores/nuevo" element={<JugadorFormulario />} />
           <Route path="/jugadores/:id/editar" element={<JugadorFormulario />} />
           <Route path="/equipos" element={<EquipoLista />} />
+          <Route path="/equipos/nuevo" element={<EquipoFormulario />} />
           <Route path="/equipos/:id" element={<EquipoDetalle />} />
         </Route>
       </Route>

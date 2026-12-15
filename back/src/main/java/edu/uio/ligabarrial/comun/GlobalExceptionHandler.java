@@ -116,6 +116,8 @@ public class GlobalExceptionHandler {
         if (detalle.contains("uq_jugador_equipo_camiseta")) return "Ese número de camiseta ya está ocupado en el equipo";
         if (detalle.contains("ck_jugador_")) return "Algún dato del jugador está fuera del rango permitido por la base de datos";
         if (detalle.contains("jugador_equipo_id_fkey")) return "El equipo indicado no existe";
+        if (detalle.contains("uq_equipo_nombre")) return "Ya existe un equipo con ese nombre";
+        if (detalle.contains("ck_equipo_max_jugadores")) return "El máximo de jugadores debe estar entre 5 y 25";
         return "La operación viola una restricción de la base de datos";
     }
 

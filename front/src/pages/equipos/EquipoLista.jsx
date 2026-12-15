@@ -23,6 +23,7 @@ export default function EquipoLista() {
           <span className="etiqueta">GET /api/v1/equipos</span>
           <h1>Equipos de la liga</h1>
         </div>
+        <Link className="btn primario" to="/equipos/nuevo">+ Nuevo equipo</Link>
       </header>
 
       {error && <div className="alerta">{error}</div>}

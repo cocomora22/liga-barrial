@@ -191,6 +191,9 @@ a.equipo-chip:hover { color: var(--verde); text-decoration: underline; }
 .equipo-hero-info h1 { margin: 0; }
 .equipo-hero .cupo-texto { justify-content: flex-start; gap: 14px; }
 
+.equipo-form { display: flex; gap: 22px; align-items: flex-start; }
+.equipo-form .campos { flex: 1; }
+
 /* ---------- formulario ---------- */
 input, select {
   width: 100%; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px;

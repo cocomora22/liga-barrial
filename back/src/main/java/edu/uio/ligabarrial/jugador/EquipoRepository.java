@@ -13,6 +13,8 @@ public interface EquipoRepository extends JpaRepository<Equipo, Long> {
 
     List<Equipo> findAllByOrderByNombreAsc();
 
+    boolean existsByNombreIgnoreCase(String nombre);
+
     /**
      * SELECT ... FOR UPDATE: bloquea la fila del equipo hasta que termine la transacción.
      * Así, si dos personas inscriben al mismo tiempo el último cupo, la segunda espera y

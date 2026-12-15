@@ -24,5 +24,7 @@ public class Equipo {
 
     public Long getId() { return id; }
     public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
     public Integer getMaxJugadores() { return maxJugadores; }
+    public void setMaxJugadores(Integer maxJugadores) { this.maxJugadores = maxJugadores; }
 }
